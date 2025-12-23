@@ -1,0 +1,58 @@
+let
+    type iarray    = array of int
+    type sarray    = array of string
+    type aliasInt  = int
+    type cycleA    = cycleB
+    type cycleB    = cycleA
+    type dup       = int
+    type dup       = int
+    type t1        = undefinedBase
+
+    var a   : int      := 1
+    var b   : string   := "hi"
+    var c               := "world"
+    var arr : iarray   := iarray[5] of 0
+    var sarr: sarray   := sarray[3] of "x"
+    var v               := nil
+    var n   : int      := "not int"
+    var u   : undefinedType := 0
+in
+    x := 1;
+    a[0] := 10;
+    arr["foo"] := 1;
+    b + 1;
+    1 + b;
+    a < b;
+    a = b;
+    nil = a;
+    nil = nil;
+    while b do a := a + 1;
+    while a do 1;
+    if b then a := 1 else a := 2;
+    if a then 1;
+    if a then 1 else "x";
+    a := b;
+    iarray["ten"] of 0;
+    iarray[5] of "x";
+    unknownArray[10] of 0;
+    aliasInt[10] of 0;
+    foo(a);
+    a(1);
+    print(a);
+    print(a, a);
+    print();
+    let
+        var a : int := 2
+        var a : int := 3
+    in
+        a
+    end;
+    let
+        var y : t1 := 0
+    in
+        y
+    end;
+    for i := "a" to 10 do a := a + 1;
+    for j := 0 to "b" do a := a + 1;
+    for k := 0 to 10 do 1
+end
